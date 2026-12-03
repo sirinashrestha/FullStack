@@ -91,6 +91,7 @@ body {
 
 .hero,
 #courses,
+#beginner,          /* NEW */
 #resources,
 #media,
 .sidebar {
@@ -109,20 +110,28 @@ body {
     grid-area: 3 / 1;
 }
 
-#resources {
+/* NEW: Beginner Courses gets its own row under Featured Courses */
+#beginner {
     grid-area: 4 / 1;
+}
+
+/* CHANGED: row 4 became row 5 */
+#resources {
+    grid-area: 5 / 1;
 }
 
 #media {
     grid-area: 2 / 2;
 }
 
+/* CHANGED: ends at 6 instead of 5 */
 .sidebar {
-    grid-area: 3 / 2 / 5;
+    grid-area: 3 / 2 / 6;
 }
 
+/* CHANGED: row 5 became row 6 */
 .bottom {
-    grid-area: 5 / 1 / auto / -1;
+    grid-area: 6 / 1 / auto / -1;
 }
 
 /* SHARED PANEL STYLE */
@@ -479,6 +488,7 @@ body {
 
     .hero,
     #courses,
+    #beginner,          /* NEW */
     #resources,
     #media,
     .sidebar {
@@ -554,4 +564,11 @@ body {
     .card:hover {
         transform: none;
     }
+}
+
+/* NEW: line under "Course at a glance" showing the total study time */
+.side-box .total {
+    margin: 1rem 0 0;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--mist);
 }

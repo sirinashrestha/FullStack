@@ -1,3 +1,13 @@
+<?php
+	require_once 'functions.php';
+	require_once 'functions.php'; // second call is ignored, no error
+	require_once 'data.php'; // the course data lives here
+
+
+	$beginnerCourses = getCoursesByLevel($Courses, "Beginner");
+	$courseSummaries = getCourseSummaries($Courses);
+	$totalWeeks = getTotalWeeks($Courses);
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,7 +18,6 @@
 
 </head>
 <body>
-	<? require_once 'data.php'; ?>
 	<header class="site-header">
 		<h1 class="brand-name">Study Hub</h1>
 		<p class="brand-tag">Free learning resources for students</p>
@@ -18,6 +27,7 @@
 		<ul>
 			<li><a href="#home">Home</a></li>
 			<li><a href="#courses">Courses</a></li>
+			<li><a href="#beginner">Beginner</a></li>
 			<li><a href="#resources">Resources</a></li>
 			<li><a href="#announcement">Announcement</a>
 			</li>
@@ -46,11 +56,6 @@
 			<p>Each course has short modules you can finish in one sitting.</p>
 
 			<div class="card-grid">
-			<?php 
-				$Courses = array_filter(
-					$Courses, fn($course) => $course["details"][0]==="Beginner"
-				);
-			?>
 
 	<?php foreach ($Courses as $course): ?>
 	  <article class="card">
@@ -59,11 +64,38 @@
 		    <h3><?= $course["title"] ?></h3>
 		    <p><?= $course["description"] ?></p>
 		    <ul class="tags">
-		    	<?php foreach ($course["details"] as $detail): ?>
-		    	<li><?= $detail ?></li>
-		    	<?php endforeach; ?>
+		    	<li><?= $course["category"]["Level"] ?></li>
+		    	<li><?= formatDuration($course["category"]["Length"]) ?></li>
+		    	<li><?= $course["category"]["Topic"] ?></li>
 		   	</ul>
 	   	<a href="#courses">Courses</a>
+	   </div>
+	  </article>
+	<?php endforeach; ?>
+
+			</div>
+
+		</section>
+
+		<!-- BEGINNER COURSES -->
+		<section class="block" id="beginner">
+			<h2>Beginner Courses</h2>
+			<p>New to coding? Start with any of these.</p>
+
+			<div class="card-grid">
+
+	<?php foreach ($beginnerCourses as $course): ?>
+	  <article class="card">
+	    <img src='<?= $course["image"] ?>' alt='<?= $course["alt"] ?>'>
+	    <div class="card-body">
+		    <h3><?= $course["title"] ?></h3>
+		    <p><?= $course["description"] ?></p>
+		    <ul class="tags">
+		    	<li><?= $course["category"]["Level"] ?></li>
+		    	<li><?= formatDuration($course["category"]["Length"]) ?></li>
+		    	<li><?= $course["category"]["Topic"] ?></li>
+		   	</ul>
+	   	<a href="#beginner">Courses</a>
 	   </div>
 	  </article>
 	<?php endforeach; ?>
@@ -91,10 +123,10 @@
 			<article class="guide">
 				<h3>Core resources for first-year students</h3>
 				<ul>
-					<li> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">MDN Learn Web Development</li>
-					<li> <a href="https://www.w3schools.com/js/default.asp" target="_blank" rel="noopener">W3Schools JavaScript tutorial</li>
-					<li> <a href="https://www.w3schools.com/sql/default.asp" target="_blank" rel="noopener">W3Schools SQL tutorial</li>
-					<li> <a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Pro Git book</li>
+					<li> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">MDN Learn Web Development</a></li>
+					<li> <a href="https://www.w3schools.com/js/default.asp" target="_blank" rel="noopener">W3Schools JavaScript tutorial</a></li>
+					<li> <a href="https://www.w3schools.com/sql/default.asp" target="_blank" rel="noopener">W3Schools SQL tutorial</a></li>
+					<li> <a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Pro Git book</a></li>
 				</ul>
 			</article>
 		</section>
@@ -125,11 +157,22 @@
 		</section>
 
 		<section class="side-box">
+			<h2>Course at a glance</h2>
+			<ul>
+				<?php foreach ($courseSummaries as $summary): ?>
+				<li><?= $summary ?></li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="total"><strong>Total study time:</strong> <?= formatDuration($totalWeeks) ?></p>
+		</section>
+
+		<section class="side-box">
 			<h2>Quick Links</h2>
 			<ul>
-				<li><a href="#courses">All courses</li>
-				<li><a href="#resources">Study Planning</li>
-				<li><a href="#media">Video</li>
+				<li><a href="#courses">All courses</a></li>
+				<li><a href="#beginner">Beginner courses</a></li>
+				<li><a href="#resources">Study Planning</a></li>
+				<li><a href="#media">Video</a></li>
 			</ul>
 		</section>
 	</aside>
