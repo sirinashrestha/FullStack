@@ -91,7 +91,7 @@ body {
 
 .hero,
 #courses,
-#beginner,          /* NEW */
+#beginner,        
 #resources,
 #media,
 .sidebar {
@@ -110,12 +110,10 @@ body {
     grid-area: 3 / 1;
 }
 
-/* NEW: Beginner Courses gets its own row under Featured Courses */
 #beginner {
     grid-area: 4 / 1;
 }
 
-/* CHANGED: row 4 became row 5 */
 #resources {
     grid-area: 5 / 1;
 }
@@ -124,17 +122,14 @@ body {
     grid-area: 2 / 2;
 }
 
-/* CHANGED: ends at 6 instead of 5 */
 .sidebar {
     grid-area: 3 / 2 / 6;
 }
 
-/* CHANGED: row 5 became row 6 */
 .bottom {
     grid-area: 6 / 1 / auto / -1;
 }
 
-/* SHARED PANEL STYLE */
 
 .block,
 #resources,
